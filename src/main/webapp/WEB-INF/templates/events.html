@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html th:lang="${lang}" th:dir="${dir}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{events.title}">Events</title>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+</head>
+<body>
+
+<div class="page">
+
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-logo">🎓</span>
+            <span th:text="#{app.title}">Student Events Portal</span>
+        </div>
+
+        <nav class="nav-links">
+            <a th:href="@{/home}" th:text="#{nav.home}">Home</a>
+            <a th:href="@{/events}" th:text="#{nav.events}">Events</a>
+            <a th:href="@{/logout}" th:text="#{nav.logout}">Logout</a>
+        </nav>
+
+        <div class="language-switcher">
+            <a th:href="@{/events(lang='fr')}">FR</a>
+            <a th:href="@{/events(lang='en')}">EN</a>
+            <a th:href="@{/events(lang='ar')}">AR</a>
+        </div>
+    </header>
+
+    <main class="content-card">
+
+        <h1 th:text="#{events.title}">Events List</h1>
+
+        <p class="alert success" th:text="#{events.connected}">
+            You are connected.
+        </p>
+
+        <form class="search-form" th:action="@{/events/search}" method="get">
+            <input type="text"
+                   name="keyword"
+                   class="search-input"
+                   th:placeholder="#{events.searchPlaceholder}"
+                   th:value="${keyword}">
+
+            <button type="submit" class="btn" th:text="#{events.searchButton}">
+                Search
+            </button>
+        </form>
+
+        <a class="small-link" th:href="@{/events}" th:text="#{events.showAll}">
+            Show all events
+        </a>
+
+        <p class="search-result"
+           th:if="${keyword != null and !#strings.isEmpty(keyword)}">
+            <span th:text="#{events.searchResult}">Search result for</span> :
+            <strong th:text="${keyword}">keyword</strong>
+        </p>
+
+        <section class="events-grid">
+
+            <p class="empty-message"
+               th:if="${events == null or #lists.isEmpty(events)}"
+               th:text="#{events.noResult}">
+                No event found.
+            </p>
+
+            <div class="event-card"
+                 th:each="event : ${events}">
+
+                <h2 th:if="${lang == 'fr'}" th:text="${event.titleFr}">
+                    French title
+                </h2>
+
+                <h2 th:if="${lang == 'en'}" th:text="${event.titleEn}">
+                    English title
+                </h2>
+
+                <h2 th:if="${lang == 'ar'}" th:text="${event.titleAr}">
+                    Arabic title
+                </h2>
+
+                <p th:if="${lang == 'fr'}" th:text="${event.descriptionFr}">
+                    French description
+                </p>
+
+                <p th:if="${lang == 'en'}" th:text="${event.descriptionEn}">
+                    English description
+                </p>
+
+                <p th:if="${lang == 'ar'}" th:text="${event.descriptionAr}">
+                    Arabic description
+                </p>
+
+                <div class="event-meta">
+                    <span>
+                        <strong th:text="#{events.category}">Category</strong>:
+                        <span th:text="${event.category}">category</span>
+                    </span>
+
+                    <span>
+                        <strong th:text="#{events.date}">Date</strong>:
+                        <span th:text="${event.eventDate}">date</span>
+                    </span>
+
+                    <span>
+                        <strong th:text="#{events.location}">Location</strong>:
+                        <span th:text="${event.location}">location</span>
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

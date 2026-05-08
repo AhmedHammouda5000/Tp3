@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html th:lang="${lang}" th:dir="${dir}" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{app.title}">Student Events Portal</title>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+</head>
+<body>
+
+<div class="page">
+
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-logo">🎓</span>
+            <span th:text="#{app.title}">Student Events Portal</span>
+        </div>
+
+        <nav class="nav-links">
+            <a th:href="@{/home}" th:text="#{nav.home}">Home</a>
+
+            <a th:if="${session.currentUser == null}"
+               th:href="@{/register}"
+               th:text="#{nav.register}">Register</a>
+
+            <a th:if="${session.currentUser == null}"
+               th:href="@{/login}"
+               th:text="#{nav.login}">Login</a>
+
+            <a th:if="${session.currentUser != null}"
+               th:href="@{/events}"
+               th:text="#{nav.events}">Events</a>
+
+            <a th:if="${session.currentUser != null}"
+               th:href="@{/logout}"
+               th:text="#{nav.logout}">Logout</a>
+        </nav>
+
+        <div class="language-switcher">
+            <a th:href="@{/home(lang='fr')}">FR</a>
+            <a th:href="@{/home(lang='en')}">EN</a>
+            <a th:href="@{/home(lang='ar')}">AR</a>
+        </div>
+    </header>
+
+    <main class="hero-card">
+        <h1 th:text="#{home.title}">Student Events Portal</h1>
+        <p class="subtitle" th:text="#{home.subtitle}">Spring MVC application with Thymeleaf</p>
+
+        <div th:if="${session.currentUser != null}" class="alert success">
+            <span th:text="#{home.connected}">You are connected.</span>
+        </div>
+
+        <div th:if="${session.currentUser == null}" class="alert error">
+            <span th:text="#{home.notConnected}">You are not connected.</span>
+        </div>
+
+        <div class="actions" th:if="${session.currentUser != null}">
+            <a class="btn" th:href="@{/events}" th:text="#{nav.events}">Events</a>
+            <a class="btn btn-secondary" th:href="@{/logout}" th:text="#{nav.logout}">Logout</a>
+        </div>
+
+        <div class="actions" th:if="${session.currentUser == null}">
+            <a class="btn" th:href="@{/login}" th:text="#{nav.login}">Login</a>
+            <a class="btn btn-secondary" th:href="@{/register}" th:text="#{nav.register}">Register</a>
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>
